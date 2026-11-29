@@ -154,6 +154,14 @@ subpackages shown above.
 
 ## 1. Data preparation
 
+### Download model data
+
+Download the required large data files from Google Drive. Copy the contents of MODEL_DATA into the repository root, preserving the directory structure (data/maps/..., data/historic/...). These files are required before running:
+
+```bash
+python3 __main__.py
+```
+
 Configure `runtime.target_product` and run:
 
 ```bash
