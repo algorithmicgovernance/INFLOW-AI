@@ -16,7 +16,10 @@ from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 
 from processing.config import get_cfg, resolve_forecast_horizon_periods
-from model.temporal.data.preflight import assess_recent_source_coverage
+from model.temporal.data.preflight import (
+    assess_recent_source_coverage,
+    configured_temporal_predictor_paths,
+)
 from .pca_processing import apply_train_only_pca
 
 TargetType = Literal[
@@ -78,9 +81,8 @@ def _feature_availability_ranges(feature_df: pd.DataFrame) -> dict[str, dict[str
 
 
 def _resolve_aligned_folder(target_product: str) -> Path:
-    target_product = target_product.lower().strip()
-    configured_root = get_cfg("paths.historic.root", "data/historic")
-    return Path(configured_root) / f"{target_product}-aligned"
+    del target_product
+    return Path(get_cfg("paths.historic.root", "data/historic"))
 
 
 def _normalize_date_column(df: pd.DataFrame) -> pd.Series:
@@ -139,16 +141,6 @@ def _build_temporal_feature_table(
     if not aligned_dir.exists():
         raise FileNotFoundError(f"Aligned historic directory not found: {aligned_dir}")
 
-    csv_files = sorted(aligned_dir.glob("*.csv"))
-    if not csv_files:
-        raise FileNotFoundError(f"No temporal CSV files found in {aligned_dir}")
-
-    if target_product == "viirs":
-        target_file_candidates = [p for p in csv_files if "inundation" in p.stem and "viirs" in p.stem]
-    else:
-        target_file_candidates = [p for p in csv_files if "inundation" in p.stem and "viirs" in p.stem]
-    if not target_file_candidates:
-        target_file_candidates = [p for p in csv_files if "inundation" in p.stem]
     operational_target = get_cfg("runtime.operational_target_temporal_path")
     configured_target = get_cfg(f"paths.historic.{target_product}_temporal")
     if target_product == "viirs" and operational_target:
@@ -156,18 +148,18 @@ def _build_temporal_feature_table(
     elif configured_target:
         target_path = Path(str(configured_target))
     else:
-        # County aggregates also contain "inundation" in their filename and
-        # sort before the national target. Prefer the product's canonical
-        # temporal file when no explicit path has been configured.
-        canonical_name = f"inundation_{target_product}_temporal"
-        target_path = next(
-            (path for path in target_file_candidates if path.stem == canonical_name),
-            target_file_candidates[0],
+        target_path = aligned_dir / f"inundation_{target_product}_temporal.csv"
+    predictor_files = configured_temporal_predictor_paths()
+    missing_predictors = [str(path) for path in predictor_files if not path.exists()]
+    if missing_predictors:
+        raise FileNotFoundError(
+            "Configured temporal predictor files are missing: " + ", ".join(missing_predictors)
         )
+    csv_files = predictor_files
     target_df = _read_temporal_file(target_path)
     latest_target_date = target_df["date"].max()
 
-    merged_dates: pd.DataFrame | None = None
+    merged_dates: pd.DataFrame | None = target_df[["date"]].copy()
     feature_frames: list[pd.DataFrame] = []
     used_feature_names: set[str] = set()
     rainfall_scaled_cumsum_sources: list[str] = []
@@ -234,20 +226,10 @@ def _build_temporal_feature_table(
             if stem == "gridded_rainfall_temporal":
                 rainfall_scaled_cumsum_sources.extend(rename_map.values())
 
-    if not any(target_column in frame.columns for frame in [
-        _read_temporal_file(p) for p in csv_files if "inundation" in p.stem
-    ]):
-        raise ValueError(
-            f"Could not find configured target column '{target_column}' in aligned folder {aligned_dir}."
-        )
-
     # Re-read target from inundation source to avoid accidental renamed columns.
     if target_column not in target_df.columns:
         raise ValueError(f"Missing configured target column '{target_column}' in {target_path}")
     target_series = target_df[["date", target_column]].rename(columns={target_column: "target_raw"})
-
-    if merged_dates is None:
-        raise RuntimeError("No temporal date index could be built from aligned temporal CSV files.")
 
     merged_dates = merged_dates.merge(target_series[["date"]], on="date", how="outer")
     work = merged_dates.merge(target_series, on="date", how="left")
@@ -255,7 +237,8 @@ def _build_temporal_feature_table(
         work = work.merge(frame, on="date", how="left")
 
     work = work.sort_values("date").drop_duplicates(subset=["date"], keep="last")
-    return work, sorted(set(rainfall_scaled_cumsum_sources)), [p.name for p in csv_files], str(aligned_dir)
+    source_files = [target_path.name, *(path.name for path in csv_files)]
+    return work, sorted(set(rainfall_scaled_cumsum_sources)), source_files, str(aligned_dir)
 
 
 def _target_transform(

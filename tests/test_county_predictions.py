@@ -49,6 +49,43 @@ def test_zero_inundation_county_plot_omits_year_annotations(tmp_path, monkeypatc
     assert annotations == []
 
 
+def test_county_plot_splits_cross_year_forecast_and_hides_old_year_labels(tmp_path, monkeypatch):
+    figures = []
+    annotations = []
+    original_subplots = __import__("matplotlib.pyplot", fromlist=["subplots"]).subplots
+
+    def capture_subplots(*args, **kwargs):
+        figure, axes = original_subplots(*args, **kwargs)
+        figures.append(figure)
+        return figure, axes
+
+    monkeypatch.setattr("model.spatial.county_predictions.plt.subplots", capture_subplots)
+    monkeypatch.setattr("model.spatial.county_predictions.plt.close", lambda figure: None)
+    monkeypatch.setattr(
+        "matplotlib.axes.Axes.annotate",
+        lambda self, text, *args, **kwargs: annotations.append(str(text)),
+    )
+
+    _plot_year_by_year(
+        pd.Series(pd.to_datetime(["2019-12-21", "2020-12-21", "2026-12-01"])),
+        np.asarray([1.0, 2.0, 3.0]),
+        pd.DatetimeIndex(pd.to_datetime(["2026-12-11", "2026-12-21", "2027-01-01", "2027-01-11"])),
+        np.asarray([4.0, 5.0, 6.0, 7.0]),
+        "Cross-year County",
+        tmp_path / "cross-year.png",
+    )
+
+    axes = figures[0].axes[0]
+    forecast_lines = [line for line in axes.lines if line.get_linestyle() == "--"]
+    assert all(np.all(np.diff(np.asarray(line.get_xdata(), dtype=float)) >= 0) for line in forecast_lines)
+    assert any(np.asarray(line.get_xdata(), dtype=float).min() < 20 for line in forecast_lines)
+    assert any(np.asarray(line.get_xdata(), dtype=float).max() > 340 for line in forecast_lines)
+    assert "2019" not in annotations
+    assert {"2020", "2026", "2027"}.issubset(annotations)
+    old_line = next(line for line in axes.lines if np.array_equal(np.asarray(line.get_xdata()), np.asarray([355])))
+    assert old_line.get_color() == "#999999"
+
+
 def test_county_temporal_csv_aggregates_each_h5_mask(tmp_path, monkeypatch):
     h5_path = tmp_path / "viirs.h5"
     temporal_path = tmp_path / "inundation_viirs_temporal.csv"

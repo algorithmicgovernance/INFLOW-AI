@@ -34,26 +34,40 @@ def _plot_year_by_year(series: pd.Series, feature_name: str, output_path: Path) 
     cmap = plt.get_cmap("winter")
     years = sorted(frame["year"].unique())
     current_year = max(years)
+    comparison_years = [year for year in years if 2020 <= year < current_year]
+    comparison_colors = {
+        year: cmap(position)
+        for year, position in zip(
+            comparison_years,
+            np.linspace(0.08, 0.88, max(len(comparison_years), 1)),
+        )
+    }
 
-    for index, (year, group) in enumerate(frame.groupby("year")):
+    for year, group in frame.groupby("year"):
         group = group.sort_values("date")
-        color = "#d62728" if year == current_year else cmap(index / max(len(years) - 1, 1))
+        if year < 2020:
+            color = "#999999"
+        elif year == current_year:
+            color = "#d62728"
+        else:
+            color = comparison_colors[year]
         ax.plot(
             group["plot_day"],
             group["value"],
             color=color,
             linewidth=2.0 if year == current_year else 1.0,
             alpha=1.0 if year == current_year else 0.7,
-            label=str(year),
+            label=str(year) if year >= 2020 else "_nolegend_",
         )
-        ax.text(
-            group["plot_day"].iloc[-1],
-            group["value"].iloc[-1],
-            str(year),
-            color=color,
-            fontsize=9,
-            va="center",
-        )
+        if year >= 2020:
+            ax.text(
+                group["plot_day"].iloc[-1],
+                group["value"].iloc[-1],
+                str(year),
+                color=color,
+                fontsize=9,
+                va="center",
+            )
 
     month_starts = pd.date_range("2001-01-01", "2001-12-01", freq="MS")
     ax.set_xlim(1, 365)

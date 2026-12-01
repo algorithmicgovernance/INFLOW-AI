@@ -781,7 +781,7 @@ def build_county_viirs_temporal_csv(
     """Aggregate the aligned VIIRS HDF5 into one historic series per county."""
     output = Path(output_path or get_cfg(
         "county_predictions.historic_csv",
-        "data/historic/viirs-aligned/inundation_viirs_county_temporal.csv",
+        "data/historic/inundation_viirs_county_temporal.csv",
     ))
     temporal = pd.read_csv(temporal_data_path)
     counties, labels = county_reference_labels(counties_path)
