@@ -2763,12 +2763,12 @@ Mandela Scondary School,4.8516998,31.5825005,Ruweng AA,Ruweng,Parieng,school,sta
 Liorli Primary School,9.9213,30.1446,Ruweng AA,Ruweng,WUNKUR,school,stay_dry,stay_dry,stay_dry
 Guit Primary,9.3326027,29.7873841,Unity,Guit,Chotyiel,school,become_wet,stay_dry,stay_dry
 Nying Primary School,9.0632674,29.9282611,Unity,Guit,Chotyiel,school,stay_dry,stay_dry,stay_dry
-Pageng Primary School,9.2508694,29.8300823,Unity,Guit,Chotyiel,school,become_wet,stay_dry,stay_dry
+Pageng Primary School,9.2508694,29.8300823,Unity,Guit,Chotyiel,school,stay_dry,stay_dry,stay_dry
 Burping Primary,9.1808192,29.8901187,Unity,Guit,Chotyiel,school,become_wet,stay_dry,stay_dry
 Dhorreng Primary School,9.0343885,29.9422641,Unity,Guit,Kedat,school,stay_dry,stay_dry,stay_dry
-Lutjop Primary,9.2507953,29.830089,Unity,Guit,Kedat,school,become_wet,stay_dry,stay_dry
-Kuerchuor Primary School.,9.2509568,29.8302151,Unity,Guit,Kedat,school,become_wet,stay_dry,stay_dry
-Wichruop Primary School,9.2512072,29.8300092,Unity,Guit,Kedat,school,become_wet,stay_dry,stay_dry
+Lutjop Primary,9.2507953,29.830089,Unity,Guit,Kedat,school,stay_dry,stay_dry,stay_dry
+Kuerchuor Primary School.,9.2509568,29.8302151,Unity,Guit,Kedat,school,stay_dry,stay_dry,stay_dry
+Wichruop Primary School,9.2512072,29.8300092,Unity,Guit,Kedat,school,stay_dry,stay_dry,stay_dry
 Kuerguine Primary,9.2821804,29.8306913,Unity,Guit,Kedat,school,become_wet,stay_dry,stay_dry
 Kuanyrow Primary School,9.2806531,29.8259994,Unity,Guit,Kedat,school,become_wet,stay_dry,stay_dry
 Duar Primary,8.9547361,29.9747694,Unity,Guit,Kedat,school,stay_dry,stay_dry,stay_dry
@@ -2781,8 +2781,8 @@ Moumkuan Primary School,8.902567,30.030233,Unity,Guit,Niemni,school,stay_dry,sta
 Kuergeng Primary School.,9.2802961,29.8259574,Unity,Guit,Niemni,school,become_wet,stay_dry,stay_dry
 Nyathoar Primary School.,9.2801261,29.8258204,Unity,Guit,Nyathor,school,become_wet,stay_dry,stay_dry
 Tuak Primary,9.2800843,29.825873,Unity,Guit,Nyathor,school,become_wet,stay_dry,stay_dry
-Wathnyuon Primary School,9.2509993,29.8303125,Unity,Guit,WathNyona,school,become_wet,stay_dry,stay_dry
-Burbur Primary,9.2509152,29.8301634,Unity,Guit,WathNyona,school,become_wet,stay_dry,stay_dry
+Wathnyuon Primary School,9.2509993,29.8303125,Unity,Guit,WathNyona,school,stay_dry,stay_dry,stay_dry
+Burbur Primary,9.2509152,29.8301634,Unity,Guit,WathNyona,school,stay_dry,stay_dry,stay_dry
 Padhuony Primary School,9.2804121,29.8260612,Unity,Guit,WathNyona,school,become_wet,stay_dry,stay_dry
 Thoriah Primary,8.685925,29.957015,Unity,Koch,Boaw,school,stay_dry,stay_dry,stay_dry
 Bieth Primary School,8.62208,29.9753617,Unity,Koch,Boaw,school,stay_dry,stay_dry,stay_dry

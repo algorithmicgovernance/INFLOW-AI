@@ -33,15 +33,15 @@ calculation so it corresponds to the most recent prediction.
 | Latest trigger calculation | Value |
 |---|---|
 | Highest trigger level | **Not activated** |
-| Annual window | 2025-12-21 to 2026-12-21 |
-| Forecast peak date | 2026-12-21 |
-| Maximum forecast extent | 45,712 km² |
+| Annual window | 2026-01-01 to 2027-01-01 |
+| Forecast peak date | 2027-01-01 |
+| Maximum forecast extent | 47,386 km² |
 | Annual-window minimum extent | 23,049 km² |
-| Forecast increase | 22,663 km² |
-| Moderate threshold | 60,205 km² |
-| Severe threshold | 73,438 km² |
-| Extreme threshold | 76,847 km² |
-| Historic annual windows | 23 |
+| Forecast increase | 24,337 km² |
+| Moderate threshold | 58,159 km² |
+| Severe threshold | 70,624 km² |
+| Extreme threshold | 76,390 km² |
+| Historic annual windows | 24 |
 | Trigger file | Not generated |
 <!-- EARLY_ACTION_TRIGGER_STATUS_END -->
 
@@ -53,19 +53,19 @@ spatial prediction outputs.
 <!-- DEPLOYMENT_STATUS_START -->
 | Latest deployed prediction | Value |
 |---|---|
-| Completed/retrained at (UTC) | 20261128T145607Z |
+| Completed/retrained at (UTC) | 20261201T162414Z |
 | Selected experiment | `20261127T210332Z` (elastic_net) |
 | Target | `percent_inundation_ssd` |
-| Forecast origin | 2026-10-21 |
-| Forecast range | 2026-11-01 to 2026-12-21 |
-| Prediction directory | [`predictions/inundation_predictions_ssd_2026-11-01_to_2026-12-21`](predictions/inundation_predictions_ssd_2026-11-01_to_2026-12-21) |
-| Recent prediction plot | [prediction_year_by_year_comparison.png](predictions/inundation_predictions_ssd_2026-11-01_to_2026-12-21/temporal_predictions/prediction_year_by_year_comparison.png) |
-| Spatial lead-time animation | [spatial_predictions_leads_1_to_6.gif](predictions/inundation_predictions_ssd_2026-11-01_to_2026-12-21/spatial_predictions/spatial_predictions_leads_1_to_6.gif) |
+| Forecast origin | 2026-11-01 |
+| Forecast range | 2026-11-11 to 2027-01-01 |
+| Prediction directory | [`predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01`](predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01) |
+| Recent prediction plot | [prediction_year_by_year_comparison.png](predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01/temporal_predictions/prediction_year_by_year_comparison.png) |
+| Spatial lead-time animation | [spatial_predictions_leads_1_to_6.gif](predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01/spatial_predictions/spatial_predictions_leads_1_to_6.gif) |
 | Spatial outputs | 101 |
 
-![Latest temporal forecast](predictions/inundation_predictions_ssd_2026-11-01_to_2026-12-21/temporal_predictions/prediction_year_by_year_comparison.png)
+![Latest temporal forecast](predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01/temporal_predictions/prediction_year_by_year_comparison.png)
 
-![Spatial forecast by lead time](predictions/inundation_predictions_ssd_2026-11-01_to_2026-12-21/spatial_predictions/spatial_predictions_leads_1_to_6.gif)
+![Spatial forecast by lead time](predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01/spatial_predictions/spatial_predictions_leads_1_to_6.gif)
 <!-- DEPLOYMENT_STATUS_END -->
 
 ### Latest county-level early warnings
@@ -77,14 +77,14 @@ annual flood-extent ranges. Where no historic flood signal exists, the maximum
 forecast must additionally cover at least 5% of the county.
 
 <!-- COUNTY_PREDICTIONS_STATUS_START -->
-![Latest county early-action trigger map](<predictions/inundation_predictions_ssd_2026-11-01_to_2026-12-21/county-level predictions/county_early_action_trigger_map.png>)
+![Latest county early-action trigger map](<predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01/county-level predictions/county_early_action_trigger_map.png>)
 
 **Counties with active early warnings:**
 
 None.
 
-Detailed trigger results: [county CSV](<predictions/inundation_predictions_ssd_2026-11-01_to_2026-12-21/county-level predictions/county_early_action_triggers.csv>) and
-[state CSV](<predictions/inundation_predictions_ssd_2026-11-01_to_2026-12-21/county-level predictions/state_early_action_triggers.csv>).
+Detailed trigger results: [county CSV](<predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01/county-level predictions/county_early_action_triggers.csv>) and
+[state CSV](<predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01/county-level predictions/state_early_action_triggers.csv>).
 <!-- COUNTY_PREDICTIONS_STATUS_END -->
 
 ## Requirements
@@ -625,7 +625,7 @@ worst spatial scenarios.
 
 For VIIRS deployments, county history is rebuilt from the aligned inundation
 HDF5 on the same reference grid and saved as
-`data/historic/viirs-aligned/inundation_viirs_county_temporal.csv`. The ADM2
+`data/historic/inundation_viirs_county_temporal.csv`. The ADM2
 county code identifies each inundation column. Operational county forecasts
 use the average-case binary spatial mask after it has been constrained by the
 temporal forecast; county inundated pixels are summed without another model or

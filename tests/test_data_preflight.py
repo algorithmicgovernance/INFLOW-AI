@@ -37,6 +37,9 @@ def _configure(monkeypatch, tmp_path):
         "data_preflight.ecmwf.minimum_available_fraction_after_first": 0.9,
         "data_preflight.ecmwf.maximum_trailing_missing_periods": 1,
         "data_preflight.report_paths.ablation": str(tmp_path / "report.json"),
+        "paths.historic.temporal_predictor_files": [
+            str(tmp_path / "ecmwf_hindcasts_temporal.csv")
+        ],
     }
     monkeypatch.setattr(preflight, "get_cfg", lambda key, default=None: values.get(key, default))
 

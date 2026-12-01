@@ -3,211 +3,211 @@
   "run_id": "20261127T210332Z",
   "target_type": "seasonally_differenced",
   "target_product": "viirs",
-  "explanation_date": "2026-09-11",
+  "explanation_date": "2026-10-21",
   "lead_count": 6,
   "contribution_percentages": {
     "1": [
       {
         "feature": "moisture",
-        "absolute_shap_share_percent": 10.887553677374722
+        "absolute_shap_share_percent": 0.06021359273679293
       },
       {
         "feature": "moisture_eeq",
-        "absolute_shap_share_percent": 11.48031572091494
+        "absolute_shap_share_percent": 5.1923038297432615
       },
       {
         "feature": "moisture_jon",
-        "absolute_shap_share_percent": 1.4952532222550876
+        "absolute_shap_share_percent": 3.035417716008457
       },
       {
         "feature": "moisture_lak",
-        "absolute_shap_share_percent": 4.082826024566314
+        "absolute_shap_share_percent": 3.81649886953359
       },
       {
         "feature": "moisture_war",
-        "absolute_shap_share_percent": 18.80027214930553
+        "absolute_shap_share_percent": 0.15108113713789542
       },
       {
         "feature": "oniANOM",
-        "absolute_shap_share_percent": 26.872501796409132
+        "absolute_shap_share_percent": 44.845659702291066
       },
       {
         "feature": "ninoNINO1+2",
-        "absolute_shap_share_percent": 8.048673638816364
+        "absolute_shap_share_percent": 19.892241084611094
       },
       {
         "feature": "sin_doy",
-        "absolute_shap_share_percent": 18.33260377035791
+        "absolute_shap_share_percent": 23.00658406793784
       }
     ],
     "2": [
       {
         "feature": "moisture",
-        "absolute_shap_share_percent": 9.806145214278745
+        "absolute_shap_share_percent": 0.05338023049438663
       },
       {
         "feature": "moisture_eeq",
-        "absolute_shap_share_percent": 11.549080913986327
+        "absolute_shap_share_percent": 5.141326163755398
       },
       {
         "feature": "moisture_jon",
-        "absolute_shap_share_percent": 2.221746788873467
+        "absolute_shap_share_percent": 4.4394373908141365
       },
       {
         "feature": "moisture_lak",
-        "absolute_shap_share_percent": 3.8025224923989667
+        "absolute_shap_share_percent": 3.498191900279818
       },
       {
         "feature": "moisture_war",
-        "absolute_shap_share_percent": 19.537671193531974
+        "absolute_shap_share_percent": 0.15448584956292793
       },
       {
         "feature": "oniANOM",
-        "absolute_shap_share_percent": 27.766059952456303
+        "absolute_shap_share_percent": 45.61857344506403
       },
       {
         "feature": "ninoNINO1+2",
-        "absolute_shap_share_percent": 8.195752473738862
+        "absolute_shap_share_percent": 19.942105323900908
       },
       {
         "feature": "sin_doy",
-        "absolute_shap_share_percent": 17.121020970735355
+        "absolute_shap_share_percent": 21.152499696128395
       }
     ],
     "3": [
       {
         "feature": "ecmwf_rainfall_ceq_lead_4",
-        "absolute_shap_share_percent": 14.420474130341795
+        "absolute_shap_share_percent": 14.955957236296774
       },
       {
         "feature": "moisture",
-        "absolute_shap_share_percent": 18.548716290008965
+        "absolute_shap_share_percent": 0.08222721859844727
       },
       {
         "feature": "moisture_eeq",
-        "absolute_shap_share_percent": 9.339333771804151
+        "absolute_shap_share_percent": 3.4016294330218315
       },
       {
         "feature": "moisture_jon",
-        "absolute_shap_share_percent": 1.2938146747925081
+        "absolute_shap_share_percent": 2.114675470031609
       },
       {
         "feature": "moisture_lak",
-        "absolute_shap_share_percent": 3.395386456701825
+        "absolute_shap_share_percent": 2.5553007797067337
       },
       {
         "feature": "oniANOM",
-        "absolute_shap_share_percent": 38.12668262513738
+        "absolute_shap_share_percent": 51.270297070623194
       },
       {
         "feature": "ninoNINO1+2",
-        "absolute_shap_share_percent": 10.91446908308087
+        "absolute_shap_share_percent": 21.71547001572646
       },
       {
         "feature": "sin_doy",
-        "absolute_shap_share_percent": 3.9611229681325155
+        "absolute_shap_share_percent": 3.904442775994948
       }
     ],
     "4": [
       {
         "feature": "ecmwf_rainfall_ceq_lead_4",
-        "absolute_shap_share_percent": 14.646294605389206
+        "absolute_shap_share_percent": 15.186079800604347
       },
       {
         "feature": "moisture",
-        "absolute_shap_share_percent": 18.30295708888361
+        "absolute_shap_share_percent": 0.08111546810204372
       },
       {
         "feature": "moisture_eeq",
-        "absolute_shap_share_percent": 7.38977870818722
+        "absolute_shap_share_percent": 2.6894943283898964
       },
       {
         "feature": "moisture_jon",
-        "absolute_shap_share_percent": 1.352493139071891
+        "absolute_shap_share_percent": 2.2072348103583215
       },
       {
         "feature": "moisture_lak",
-        "absolute_shap_share_percent": 3.8185811149478894
+        "absolute_shap_share_percent": 2.87164280377127
       },
       {
         "feature": "oniANOM",
-        "absolute_shap_share_percent": 36.66957931041314
+        "absolute_shap_share_percent": 49.288895915680584
       },
       {
         "feature": "ninoNINO1+2",
-        "absolute_shap_share_percent": 9.982518641559608
+        "absolute_shap_share_percent": 19.850645718625643
       },
       {
         "feature": "sin_doy",
-        "absolute_shap_share_percent": 7.837797391547421
+        "absolute_shap_share_percent": 7.824891154467897
       }
     ],
     "5": [
       {
         "feature": "moisture",
-        "absolute_shap_share_percent": 3.8842130975480926
+        "absolute_shap_share_percent": 0.014293923129319295
       },
       {
         "feature": "moisture_eeq",
-        "absolute_shap_share_percent": 7.1564065585414
+        "absolute_shap_share_percent": 2.1521922508862668
       },
       {
         "feature": "moisture_jon",
-        "absolute_shap_share_percent": 4.534877699803185
+        "absolute_shap_share_percent": 6.126195624026345
       },
       {
         "feature": "moisture_lak",
-        "absolute_shap_share_percent": 3.697336119790686
+        "absolute_shap_share_percent": 2.2923048973182394
       },
       {
         "feature": "oniANOM",
-        "absolute_shap_share_percent": 45.11326590166464
+        "absolute_shap_share_percent": 50.07220493171343
       },
       {
         "feature": "ninoNINO1+2",
-        "absolute_shap_share_percent": 10.199061198172544
+        "absolute_shap_share_percent": 16.763984724626116
       },
       {
         "feature": "victoria_height_variation",
-        "absolute_shap_share_percent": 6.074368326725608
+        "absolute_shap_share_percent": 6.439698509554251
       },
       {
         "feature": "sin_doy",
-        "absolute_shap_share_percent": 19.34047109775385
+        "absolute_shap_share_percent": 16.139125138746042
       }
     ],
     "6": [
       {
         "feature": "moisture",
-        "absolute_shap_share_percent": 10.243773395181094
+        "absolute_shap_share_percent": 0.044270949730949825
       },
       {
         "feature": "moisture_eeq",
-        "absolute_shap_share_percent": 9.05609180770738
+        "absolute_shap_share_percent": 3.19918427150034
       },
       {
         "feature": "moisture_jon",
-        "absolute_shap_share_percent": 7.428100588701512
+        "absolute_shap_share_percent": 11.788835658960767
       },
       {
         "feature": "moisture_lak",
-        "absolute_shap_share_percent": 7.207167114734279
+        "absolute_shap_share_percent": 5.251188939958507
       },
       {
         "feature": "moisture_wbg",
-        "absolute_shap_share_percent": 3.603724637939945
+        "absolute_shap_share_percent": 1.0100187604816517
       },
       {
         "feature": "oniANOM",
-        "absolute_shap_share_percent": 46.194649526710776
+        "absolute_shap_share_percent": 60.23332584572189
       },
       {
         "feature": "victoria_height_variation",
-        "absolute_shap_share_percent": 9.458434143636998
+        "absolute_shap_share_percent": 11.778759619399482
       },
       {
         "feature": "sin_doy",
-        "absolute_shap_share_percent": 6.808058785388008
+        "absolute_shap_share_percent": 6.694415954246415
       }
     ]
   },

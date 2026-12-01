@@ -412,14 +412,28 @@ def export_graphs(bundle) -> list[Path]:
     fig, ax = plt.subplots(figsize=(12, 8))
     cmap = plt.get_cmap("winter")
     unique_years = sorted(combined["year"].unique())
+    forecast_years = set(pred_dates.year)
+    comparison_years = [year for year in unique_years if year >= 2020 and year not in forecast_years]
+    comparison_colors = {
+        year: cmap(position)
+        for year, position in zip(
+            comparison_years,
+            np.linspace(0.08, 0.88, max(len(comparison_years), 1)),
+        )
+    }
     current_year = pred_dates.max().year
     lower_series = pd.Series(lower_area, index=pred_dates)
     upper_series = pd.Series(upper_area, index=pred_dates)
     year_labels: list[dict[str, float | int | str]] = []
+    forecast_legend_added = False
+    interval_legend_added = False
 
-    for index, year in enumerate(unique_years):
+    for year in unique_years:
         group = combined[combined["year"] == year]
-        if year == current_year:
+        # Plot each forecast year independently.  This keeps the December
+        # segment attached to that year's observations while the January
+        # segment restarts at the left edge instead of crossing the chart.
+        if year in forecast_years:
             actual_group = group[group["predicted"] == False]
             predicted_group = group[group["predicted"] == True]
             if not actual_group.empty:
@@ -476,33 +490,42 @@ def export_graphs(bundle) -> list[Path]:
                     color="#d62728",
                     linestyle="--",
                     linewidth=2.0,
-                    label="2 month forecast",
+                    marker="o",
+                    markersize=3.5,
+                    label="2 month forecast" if not forecast_legend_added else "_nolegend_",
                     zorder=5,
                 )
+                forecast_legend_added = True
                 ax.fill_between(
                     fill_days,
                     fill_lower,
                     fill_upper,
                     color="#d62728",
                     alpha=0.18,
-                    label=f"{FORECAST_INTERVAL_PERCENT}% confidence interval",
+                    label=(
+                        f"{FORECAST_INTERVAL_PERCENT}% confidence interval"
+                        if not interval_legend_added
+                        else "_nolegend_"
+                    ),
                     zorder=4,
                 )
+                interval_legend_added = True
             label_color = "#d62728"
         else:
-            color = cmap(index / max(len(unique_years) - 1, 1))
+            color = "#999999" if year < 2020 else comparison_colors[year]
             ax.plot(group["plot_day"], group["km2"], color=color, alpha=0.7, zorder=2)
             label_color = color
 
-        end_row = group.iloc[-1]
-        year_labels.append(
-            {
-                "year": int(year),
-                "x": float(end_row["plot_day"]),
-                "y": float(end_row["km2"]),
-                "color": label_color,
-            }
-        )
+        if year >= 2020:
+            end_row = group.iloc[-1]
+            year_labels.append(
+                {
+                    "year": int(year),
+                    "x": float(end_row["plot_day"]),
+                    "y": float(end_row["km2"]),
+                    "color": label_color,
+                }
+            )
 
     ax.set_title(f"{prediction_title}, Year-by-Year Comparison")
     ax.set_xlabel("Month of Year")
@@ -531,17 +554,21 @@ def export_graphs(bundle) -> list[Path]:
     label_x = 377
     for item, label_y in zip(ordered_labels, label_positions):
         is_current = int(item["year"]) == current_year
+        # A January-only forecast sits at the left edge.  Keep its label there
+        # rather than drawing a leader line across the full chart.
+        item_x = float(item["x"])
+        is_left_edge = item_x < 60
         ax.annotate(
             str(item["year"]),
-            xy=(float(item["x"]), float(item["y"])),
-            xytext=(label_x, label_y),
+            xy=(item_x, float(item["y"])),
+            xytext=(item_x + 8 if is_left_edge else label_x, label_y),
             color=item["color"],
             fontsize=10 if is_current else 9,
             fontweight="bold" if is_current else "normal",
             ha="left",
             va="center",
             zorder=10 if is_current else 6,
-            arrowprops={
+            arrowprops=None if is_left_edge else {
                 "arrowstyle": "-",
                 "color": item["color"],
                 "alpha": 0.8 if is_current else 0.5,

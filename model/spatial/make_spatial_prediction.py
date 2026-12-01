@@ -292,7 +292,7 @@ def run_inference_pipeline(
     border=None
 ):
     target_product = cleaning_utils.resolve_target_product(get_cfg("runtime.target_product", "viirs"))
-    aligned_dir = FilePath(get_cfg("paths.historic.root", "data/historic")) / f"{target_product}-aligned"
+    aligned_dir = FilePath(get_cfg("paths.historic.root", "data/historic"))
     inundation_file_path = inundation_file_path or str(
         aligned_dir / "inundation_viirs.h5"
     )
@@ -894,7 +894,7 @@ def run_operational_spatial_analysis(
     download_key = "paths.downloads.inundation_viirs"
     historic_inundation_h5_path = FilePath(get_cfg(
         historic_key,
-        f"data/historic/{target_product}-aligned/inundation_{target_product}.h5",
+        f"data/historic/inundation_{target_product}.h5",
     ))
     operational_inundation_h5_path = FilePath(get_cfg(
         "paths.operational.viirs_h5", "data/operational/inundation_viirs.h5",
@@ -917,7 +917,7 @@ def run_operational_spatial_analysis(
         if use_operational_inundation
         else FilePath(get_cfg(
             "paths.historic.viirs_temporal",
-            f"data/historic/{target_product}-aligned/inundation_{target_product}_temporal.csv",
+            f"data/historic/inundation_{target_product}_temporal.csv",
         ))
     )
     inundation_download_path = FilePath(get_cfg(

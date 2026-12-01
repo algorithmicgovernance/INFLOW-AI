@@ -120,16 +120,24 @@ def _plot_year_by_year(
     years = sorted(combined["year"].unique())
     forecast_years = set(forecast_dates.year)
     cmap = plt.get_cmap("winter")
+    comparison_years = [year for year in years if year >= 2020 and year not in forecast_years]
+    comparison_colors = {
+        year: cmap(position)
+        for year, position in zip(
+            comparison_years,
+            np.linspace(0.08, 0.88, max(len(comparison_years), 1)),
+        )
+    }
     year_labels = []
     show_year_labels = bool((combined["km2"].abs() > 1e-12).any())
-    for index, year in enumerate(years):
+    for year in years:
         group = combined[combined["year"] == year]
         actual = group[~group["predicted"]]
         predicted = group[group["predicted"]]
         if year in forecast_years:
             if not actual.empty:
                 ax.plot(actual["plot_day"], actual["km2"], color="#d62728", linewidth=2,
-                        label="Actual" if index == 0 or "Actual" not in ax.get_legend_handles_labels()[1] else "_nolegend_")
+                        label="Actual" if "Actual" not in ax.get_legend_handles_labels()[1] else "_nolegend_")
             if not predicted.empty:
                 if not actual.empty:
                     ax.plot(
@@ -138,13 +146,19 @@ def _plot_year_by_year(
                         color="#d62728", linestyle="--", linewidth=2,
                     )
                 ax.plot(predicted["plot_day"], predicted["km2"], color="#d62728",
-                        linestyle="--", linewidth=2, label="Spatial forecast", zorder=5)
+                        linestyle="--", linewidth=2, marker="o", markersize=3.5,
+                        label=(
+                            "Spatial forecast"
+                            if "Spatial forecast" not in ax.get_legend_handles_labels()[1]
+                            else "_nolegend_"
+                        ),
+                        zorder=5)
             label_color = "#d62728"
         else:
-            color = cmap(index / max(len(years) - 1, 1))
+            color = "#999999" if year < 2020 else comparison_colors[year]
             ax.plot(group["plot_day"], group["km2"], color=color, alpha=0.7, zorder=2)
             label_color = color
-        if not group.empty and show_year_labels:
+        if not group.empty and show_year_labels and year >= 2020:
             year_labels.append({
                 "year": int(year),
                 "x": float(group.iloc[-1]["plot_day"]),
@@ -174,16 +188,17 @@ def _plot_year_by_year(
     current_year = int(forecast_dates.max().year)
     for item, label_y in zip(ordered_labels, label_positions):
         is_current = item["year"] == current_year
+        is_left_edge = item["x"] < 60
         ax.annotate(
             str(item["year"]),
             xy=(item["x"], item["y"]),
-            xytext=(377, label_y),
+            xytext=(item["x"] + 8 if is_left_edge else 377, label_y),
             color=item["color"],
             fontsize=10 if is_current else 8,
             fontweight="bold" if is_current else "normal",
             ha="left", va="center",
             zorder=10 if is_current else 6,
-            arrowprops={
+            arrowprops=None if is_left_edge else {
                 "arrowstyle": "-", "color": item["color"],
                 "alpha": 0.8 if is_current else 0.5,
                 "linewidth": 1.2 if is_current else 0.7,

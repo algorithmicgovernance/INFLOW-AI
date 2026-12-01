@@ -165,18 +165,17 @@ def resolve_target_product(target_product=None):
 
 
 def get_target_historic_path(filename, target_product=None):
-    """Return a historic output path inside the VIIRS-aligned folder."""
+    """Return a target-specific historic output path."""
     resolve_target_product(target_product)
     historic_root = get_cfg("paths.historic.root", "data/historic")
-    return os.path.join(historic_root, "viirs-aligned", filename)
+    return os.path.join(historic_root, filename)
 
 
 def _target_temporal_candidates(target_product):
     """Return candidate VIIRS temporal CSV paths in priority order."""
     resolve_target_product(target_product)
     return [
-        get_cfg("paths.historic.viirs_temporal", "data/historic/viirs-aligned/inundation_viirs_temporal.csv"),
-        "data/historic/viirs-aligned/inundation_viirs_temporal.csv",
+        get_cfg("paths.historic.viirs_temporal", "data/historic/inundation_viirs_temporal.csv"),
         "data/historic/inundation_viirs_temporal.csv",
     ]
 

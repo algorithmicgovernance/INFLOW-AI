@@ -1,0 +1,222 @@
+{
+  "model_type": "elastic_net",
+  "run_id": "20261127T210332Z",
+  "target_type": "seasonally_differenced",
+  "target_product": "viirs",
+  "explanation_date": "2026-11-01",
+  "lead_count": 6,
+  "contribution_percentages": {
+    "1": [
+      {
+        "feature": "moisture",
+        "absolute_shap_share_percent": 5.1446513690871605
+      },
+      {
+        "feature": "moisture_eeq",
+        "absolute_shap_share_percent": 7.243690295309664
+      },
+      {
+        "feature": "moisture_jon",
+        "absolute_shap_share_percent": 6.619941082380722
+      },
+      {
+        "feature": "moisture_lak",
+        "absolute_shap_share_percent": 2.0677524402575966
+      },
+      {
+        "feature": "moisture_war",
+        "absolute_shap_share_percent": 7.087604488254756
+      },
+      {
+        "feature": "oniANOM",
+        "absolute_shap_share_percent": 36.5456152059179
+      },
+      {
+        "feature": "ninoNINO1+2",
+        "absolute_shap_share_percent": 19.674027082131524
+      },
+      {
+        "feature": "sin_doy",
+        "absolute_shap_share_percent": 15.616718036660684
+      }
+    ],
+    "2": [
+      {
+        "feature": "moisture",
+        "absolute_shap_share_percent": 4.617168552107374
+      },
+      {
+        "feature": "moisture_eeq",
+        "absolute_shap_share_percent": 7.0272641971029
+      },
+      {
+        "feature": "moisture_jon",
+        "absolute_shap_share_percent": 8.941558631921897
+      },
+      {
+        "feature": "moisture_lak",
+        "absolute_shap_share_percent": 1.9829707918706974
+      },
+      {
+        "feature": "moisture_war",
+        "absolute_shap_share_percent": 7.386413916444279
+      },
+      {
+        "feature": "oniANOM",
+        "absolute_shap_share_percent": 36.30161235984082
+      },
+      {
+        "feature": "ninoNINO1+2",
+        "absolute_shap_share_percent": 19.457556289458257
+      },
+      {
+        "feature": "sin_doy",
+        "absolute_shap_share_percent": 14.28545526125376
+      }
+    ],
+    "3": [
+      {
+        "feature": "ecmwf_rainfall_ceq_lead_4",
+        "absolute_shap_share_percent": 14.271706807184389
+      },
+      {
+        "feature": "moisture",
+        "absolute_shap_share_percent": 7.370884421148731
+      },
+      {
+        "feature": "moisture_eeq",
+        "absolute_shap_share_percent": 4.830308386092525
+      },
+      {
+        "feature": "moisture_jon",
+        "absolute_shap_share_percent": 4.537906035570905
+      },
+      {
+        "feature": "moisture_lak",
+        "absolute_shap_share_percent": 1.5975948032065874
+      },
+      {
+        "feature": "oniANOM",
+        "absolute_shap_share_percent": 42.096094118230745
+      },
+      {
+        "feature": "ninoNINO1+2",
+        "absolute_shap_share_percent": 22.057847249736263
+      },
+      {
+        "feature": "sin_doy",
+        "absolute_shap_share_percent": 3.2376581788298555
+      }
+    ],
+    "4": [
+      {
+        "feature": "ecmwf_rainfall_ceq_lead_4",
+        "absolute_shap_share_percent": 14.675129728531106
+      },
+      {
+        "feature": "moisture",
+        "absolute_shap_share_percent": 7.399272201934956
+      },
+      {
+        "feature": "moisture_eeq",
+        "absolute_shap_share_percent": 3.8682140951987956
+      },
+      {
+        "feature": "moisture_jon",
+        "absolute_shap_share_percent": 4.70561580575381
+      },
+      {
+        "feature": "moisture_lak",
+        "absolute_shap_share_percent": 1.8217163235195903
+      },
+      {
+        "feature": "oniANOM",
+        "absolute_shap_share_percent": 41.00377951857957
+      },
+      {
+        "feature": "ninoNINO1+2",
+        "absolute_shap_share_percent": 20.48619622532936
+      },
+      {
+        "feature": "sin_doy",
+        "absolute_shap_share_percent": 6.040076101152814
+      }
+    ],
+    "5": [
+      {
+        "feature": "moisture",
+        "absolute_shap_share_percent": 1.4737238648803577
+      },
+      {
+        "feature": "moisture_eeq",
+        "absolute_shap_share_percent": 3.2954916639192136
+      },
+      {
+        "feature": "moisture_jon",
+        "absolute_shap_share_percent": 13.564262309452655
+      },
+      {
+        "feature": "moisture_lak",
+        "absolute_shap_share_percent": 1.550555559136063
+      },
+      {
+        "feature": "oniANOM",
+        "absolute_shap_share_percent": 44.17720261571391
+      },
+      {
+        "feature": "ninoNINO1+2",
+        "absolute_shap_share_percent": 18.236270220015406
+      },
+      {
+        "feature": "victoria_height_variation",
+        "absolute_shap_share_percent": 5.529951363800371
+      },
+      {
+        "feature": "sin_doy",
+        "absolute_shap_share_percent": 12.172542403082023
+      }
+    ],
+    "6": [
+      {
+        "feature": "moisture",
+        "absolute_shap_share_percent": 3.9038593755830644
+      },
+      {
+        "feature": "moisture_eeq",
+        "absolute_shap_share_percent": 4.586601085731779
+      },
+      {
+        "feature": "moisture_jon",
+        "absolute_shap_share_percent": 23.643136762306895
+      },
+      {
+        "feature": "moisture_lak",
+        "absolute_shap_share_percent": 3.241021941957354
+      },
+      {
+        "feature": "moisture_wbg",
+        "absolute_shap_share_percent": 0.3372618629587766
+      },
+      {
+        "feature": "oniANOM",
+        "absolute_shap_share_percent": 50.02117658307692
+      },
+      {
+        "feature": "victoria_height_variation",
+        "absolute_shap_share_percent": 9.559014873260118
+      },
+      {
+        "feature": "sin_doy",
+        "absolute_shap_share_percent": 4.70792751512511
+      }
+    ]
+  },
+  "plots": [
+    "predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01/temporal_predictions/explanations/shap_waterfall_lead_1.png",
+    "predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01/temporal_predictions/explanations/shap_waterfall_lead_2.png",
+    "predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01/temporal_predictions/explanations/shap_waterfall_lead_3.png",
+    "predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01/temporal_predictions/explanations/shap_waterfall_lead_4.png",
+    "predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01/temporal_predictions/explanations/shap_waterfall_lead_5.png",
+    "predictions/inundation_predictions_ssd_2026-11-11_to_2027-01-01/temporal_predictions/explanations/shap_waterfall_lead_6.png"
+  ]
+}

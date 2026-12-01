@@ -185,11 +185,11 @@
       }
     }
   },
-  "runtime_retrained_at": "20261128T145607Z",
+  "runtime_retrained_at": "20261201T102757Z",
   "runtime_retrained_until_target_date": "2026-10-21",
-  "runtime_weight_paths_by_lead": "{\"1\": \"model/temporal/ablation/artifacts/runtime_retrained_weights/elastic_net_viirs_seasonally_differenced_runtime_fullhistory_lead1_20261128T145607Z.pkl\", \"2\": \"model/temporal/ablation/artifacts/runtime_retrained_weights/elastic_net_viirs_seasonally_differenced_runtime_fullhistory_lead2_20261128T145607Z.pkl\", \"3\": \"model/temporal/ablation/artifacts/runtime_retrained_weights/elastic_net_viirs_seasonally_differenced_runtime_fullhistory_lead3_20261128T145607Z.pkl\", \"4\": \"model/temporal/ablation/artifacts/runtime_retrained_weights/elastic_net_viirs_seasonally_differenced_runtime_fullhistory_lead4_20261128T145607Z.pkl\", \"5\": \"model/temporal/ablation/artifacts/runtime_retrained_weights/elastic_net_viirs_seasonally_differenced_runtime_fullhistory_lead5_20261128T145607Z.pkl\", \"6\": \"model/temporal/ablation/artifacts/runtime_retrained_weights/elastic_net_viirs_seasonally_differenced_runtime_fullhistory_lead6_20261128T145607Z.pkl\"}",
+  "runtime_weight_paths_by_lead": "{\"1\": \"model/temporal/ablation/artifacts/runtime_retrained_weights/elastic_net_viirs_seasonally_differenced_runtime_fullhistory_lead1_20261201T102757Z.pkl\", \"2\": \"model/temporal/ablation/artifacts/runtime_retrained_weights/elastic_net_viirs_seasonally_differenced_runtime_fullhistory_lead2_20261201T102757Z.pkl\", \"3\": \"model/temporal/ablation/artifacts/runtime_retrained_weights/elastic_net_viirs_seasonally_differenced_runtime_fullhistory_lead3_20261201T102757Z.pkl\", \"4\": \"model/temporal/ablation/artifacts/runtime_retrained_weights/elastic_net_viirs_seasonally_differenced_runtime_fullhistory_lead4_20261201T102757Z.pkl\", \"5\": \"model/temporal/ablation/artifacts/runtime_retrained_weights/elastic_net_viirs_seasonally_differenced_runtime_fullhistory_lead5_20261201T102757Z.pkl\", \"6\": \"model/temporal/ablation/artifacts/runtime_retrained_weights/elastic_net_viirs_seasonally_differenced_runtime_fullhistory_lead6_20261201T102757Z.pkl\"}",
   "preprocessing_artifacts": {
-    "scaler_path": "model/temporal/ablation/artifacts/scalers/scaler_viirs_elastic_net_seasonally_differenced_20261127T210332Z.pkl",
+    "scaler_path": "model/temporal/ablation/artifacts/runtime_retrained_weights/preprocessor_viirs_20261201T102757Z.pkl",
     "pca_enabled": false,
     "pca_path": ""
   }

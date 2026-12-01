@@ -44,7 +44,7 @@ class TrainingPaths:
 
 
 def _paths(target_product: str, output: str | None = None) -> TrainingPaths:
-    aligned = Path(get_cfg("paths.historic.root", "data/historic")) / f"{target_product}-aligned"
+    aligned = Path(get_cfg("paths.historic.root", "data/historic"))
     inundation_name = "inundation_viirs.h5"
     return TrainingPaths(
         inundation=aligned / inundation_name,
