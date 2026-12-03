@@ -156,7 +156,7 @@ subpackages shown above.
 
 ### Download model data
 
-Download the required large data files from Google Drive. Copy the contents of MODEL_DATA into the repository root, preserving the directory structure (data/maps/..., data/historic/...). These files are required before running:
+Download the required large data files from [Google Drive](https://drive.google.com/drive/folders/1F9m3HodF1BpuEINswaOCe4xj77_aqVWO?usp=sharing_). Copy the contents of MODEL_DATA into the repository root, preserving the directory structure (data/maps/..., data/historic/...). These files are required before running:
 
 ```bash
 python3 __main__.py
