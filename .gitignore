@@ -1,4 +1,6 @@
 data/
+!model/temporal/data/
+!model/temporal/data/**
 model/testing/
 *.pkl
 *.h5
