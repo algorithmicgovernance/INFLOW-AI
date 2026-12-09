@@ -9,11 +9,26 @@ model/testing/
 *.tif
 *.ckpt
 *.ipynb
-__pycache__/
-.ipynb_checkpoints/
 model/temporal/ablation/data_preflight.json
 predictions/data_preflight*.json
 
 # Deployment artifacts required by the model
 !model/temporal/ablation/artifacts/scalers/*.pkl
 !model/temporal/ablation/artifacts/experiment_weights/*.pkl
+
+# Local metadata and generated Python files
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+venv/
+.python_packages/
