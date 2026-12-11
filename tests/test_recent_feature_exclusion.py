@@ -76,6 +76,37 @@ def test_temporal_feature_table_ignores_unlisted_csv_files(tmp_path, monkeypatch
     assert "inundation_viirs_county_temporal_counties.csv" not in source_files
 
 
+def test_temporal_feature_table_excludes_missing_data_products(tmp_path, monkeypatch):
+    dates = pd.date_range("2024-01-01", "2024-06-01", freq="MS")
+    pd.DataFrame({
+        "date": dates,
+        "percent_inundation": range(len(dates)),
+    }).to_csv(tmp_path / "inundation_viirs_temporal.csv", index=False)
+    pd.DataFrame({
+        "date": dates,
+        "available_signal": range(len(dates)),
+    }).to_csv(tmp_path / "available.csv", index=False)
+
+    values = {
+        "paths.historic.root": str(tmp_path),
+        "paths.historic.viirs_temporal": str(tmp_path / "inundation_viirs_temporal.csv"),
+        "runtime.operational_target_temporal_path": None,
+        "ablation.pipeline.target_column": "percent_inundation",
+        "ablation.pipeline.optional_feature_blocks.include_ecmwf_hindcasts": False,
+    }
+    monkeypatch.setattr(pipeline, "get_cfg", lambda key, default=None: values.get(key, default))
+    monkeypatch.setattr(
+        pipeline,
+        "configured_temporal_predictor_paths",
+        lambda: [tmp_path / "missing.csv", tmp_path / "available.csv"],
+    )
+
+    table, _, source_files, _ = pipeline._build_temporal_feature_table("viirs")
+
+    assert "available_signal" in table.columns
+    assert "missing.csv" not in source_files
+
+
 def test_feature_availability_ranges_report_each_training_candidate():
     frame = pd.DataFrame({
         "date": pd.date_range("2024-01-01", periods=4, freq="MS"),
