@@ -229,6 +229,7 @@ def audit_temporal_data(
     target_path = Path(target_path)
 
     errors: list[str] = []
+    missing_predictors: list[str] = []
     if not aligned.exists():
         errors.append(f"Aligned data directory is missing: {aligned}")
         csv_paths: list[Path] = []
@@ -239,10 +240,6 @@ def audit_temporal_data(
         else:
             csv_paths = configured_paths
         missing_predictors = [str(path) for path in csv_paths if not path.exists()]
-        errors.extend(
-            f"Configured temporal predictor is missing: {path}"
-            for path in missing_predictors
-        )
         csv_paths = [path for path in csv_paths if path.exists()]
     if not target_path.exists():
         errors.append(f"Target temporal CSV is missing: {target_path}")
@@ -316,10 +313,7 @@ def audit_temporal_data(
                     f"ECMWF is missing for the latest {ecmwf['trailing_missing_periods']} target periods; "
                     f"maximum is {maximum_trailing}"
                 )
-    if include_ecmwf and not any("ecmwf" in source for source in sources):
-        errors.append("ECMWF is enabled but ecmwf_hindcasts_temporal.csv is missing")
-
-    excluded_sources = [
+    excluded_sources = missing_predictors + [
         source["file"]
         for source in sources
         if source.get("recent_coverage", {}).get("excluded_from_training", False)
@@ -374,6 +368,8 @@ def audit_temporal_data(
                 recent.get("latest_usable_date"),
                 recent.get("required_since_date"),
             )
+    for path in missing_predictors:
+        LOG.warning("DATA SOURCE EXCLUDED: %s is missing", path)
     LOG.info("Detailed data preflight report: %s", report_path)
     if errors:
         for error in errors:

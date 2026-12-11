@@ -30,6 +30,7 @@ import h5py
 from tqdm import tqdm
 from .gridded_streaming import (
     PeriodFiles, build_grid_masks, complete_periods, inventory_daily_files,
+    complete_period_coverage,
     quarantine_invalid_files, resolve_project_path, stream_period_grid,
     sync_product, validate_daily_files,
 )
@@ -400,6 +401,20 @@ def update_gridded_rainfall(
                 )
         local = inventory_daily_files(daily_root)
         periods = complete_periods(local)
+        minimum_coverage = float(get_cfg("data_preflight.minimum_date_coverage_fraction", 0.95))
+        coverage, missing_periods = complete_period_coverage(periods, start, today)
+        if coverage < minimum_coverage:
+            logging.warning(
+                "Rainfall daily archive covers %.1f%% of completed target periods; "
+                "minimum is %.1f%%. Re-downloading the full JASMIN range %s to %s.",
+                100 * coverage, 100 * minimum_coverage, start, today.date(),
+            )
+            download_gridded_rainfall(
+                [start, today.strftime("%Y-%m-%d")], str(resolve_project_path(download_folder))
+            )
+            local = inventory_daily_files(daily_root)
+            periods = complete_periods(local)
+            rebuild = True
         invalid = validate_daily_files(periods, "rfe")
         if invalid:
             invalid_paths = {path for path, _ in invalid}
@@ -429,6 +444,12 @@ def update_gridded_rainfall(
             remaining = validate_daily_files(periods, "rfe")
             if remaining:
                 raise RuntimeError(f"Unreadable rainfall files remain after download attempt: {remaining[:10]}")
+        coverage, missing_periods = complete_period_coverage(periods, start, today)
+        if coverage < minimum_coverage:
+            raise RuntimeError(
+                f"Rainfall remains only {coverage:.1%} complete after the full JASMIN download; "
+                f"minimum is {minimum_coverage:.1%}. Missing target periods include {missing_periods[:10]}"
+            )
         masks = build_grid_masks(CATCHMENTS_PATH)
         status, count = sync_product(
             periods=periods,

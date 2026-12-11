@@ -17,6 +17,7 @@ from processing.config import get_cfg, get_config
 from processing.data_cleaning import process_albert
 from processing.data_cleaning import process_gridded_moisture
 from processing.data_cleaning import process_gridded_rainfall
+from processing.data_cleaning import process_gridded_rainfall_cumulative
 from processing.data_cleaning import process_inundation_viirs
 from processing.data_cleaning import process_kyoga
 from processing.data_cleaning import process_rainfall
@@ -209,6 +210,7 @@ def update_temporal_sources_for_best_model(row: dict[str, Any]) -> None:
         raise ValueError(f"Unsupported inundation product '{product}'.")
 
     process_gridded_rainfall.update_gridded_rainfall()
+    process_gridded_rainfall_cumulative.update_gridded_rainfall_cumulative()
     process_gridded_moisture.update_gridded_moisture()
 
 

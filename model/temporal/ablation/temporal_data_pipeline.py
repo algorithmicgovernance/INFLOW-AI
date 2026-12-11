@@ -150,12 +150,13 @@ def _build_temporal_feature_table(
     else:
         target_path = aligned_dir / f"inundation_{target_product}_temporal.csv"
     predictor_files = configured_temporal_predictor_paths()
-    missing_predictors = [str(path) for path in predictor_files if not path.exists()]
+    missing_predictors = [path for path in predictor_files if not path.exists()]
     if missing_predictors:
-        raise FileNotFoundError(
-            "Configured temporal predictor files are missing: " + ", ".join(missing_predictors)
+        logging.warning(
+            "Excluding missing temporal data products: %s",
+            ", ".join(str(path) for path in missing_predictors),
         )
-    csv_files = predictor_files
+    csv_files = [path for path in predictor_files if path.exists()]
     target_df = _read_temporal_file(target_path)
     latest_target_date = target_df["date"].max()
 

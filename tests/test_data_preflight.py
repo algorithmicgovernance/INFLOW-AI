@@ -95,3 +95,21 @@ def test_recent_source_coverage_keeps_data_on_two_month_boundary(tmp_path):
     )
 
     assert result["excluded_from_training"] is False
+
+
+def test_data_preflight_excludes_missing_predictor_without_failing(tmp_path, monkeypatch):
+    _configure(monkeypatch, tmp_path)
+    target = _write_sources(tmp_path, [True, True, True, True])
+    missing = tmp_path / "missing.csv"
+    monkeypatch.setattr(
+        preflight,
+        "configured_temporal_predictor_paths",
+        lambda: [missing, tmp_path / "ecmwf_hindcasts_temporal.csv"],
+    )
+
+    report = preflight.audit_temporal_data(
+        "viirs", mode="ablation", aligned_dir=tmp_path, target_path=target
+    )
+
+    assert report["passed"] is True
+    assert str(missing) in report["excluded_sources"]

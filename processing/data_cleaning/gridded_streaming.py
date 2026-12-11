@@ -82,6 +82,24 @@ def complete_periods(files_by_date: dict[pd.Timestamp, Path]) -> list[PeriodFile
     return periods
 
 
+def complete_period_coverage(
+    periods: list[PeriodFiles], start_date: str, end_date: str | pd.Timestamp
+) -> tuple[float, list[str]]:
+    """Return coverage of completed target dekads and their missing anchors."""
+    end = pd.Timestamp(end_date).normalize()
+    anchors = cleaning_utils.get_dates_of_interest(
+        start_date, end.strftime("%Y-%m-%d"), target_product="viirs"
+    )
+    # The most recent anchor is the currently accumulating dekad. It is not
+    # expected to have a complete set of daily files yet.
+    if anchors:
+        anchors = anchors[:-1]
+    available = {period.start for period in periods}
+    missing = [anchor for anchor in anchors if anchor not in available]
+    coverage = 1.0 if not anchors else (len(anchors) - len(missing)) / len(anchors)
+    return coverage, missing
+
+
 def _validate_daily_file(path: Path, variable_name: str) -> str | None:
     try:
         with h5py.File(path, "r") as dataset:
