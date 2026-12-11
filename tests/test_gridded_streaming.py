@@ -8,6 +8,7 @@ from processing.data_cleaning import process_gridded_rainfall_cumulative as cumu
 from processing.data_cleaning import gridded_streaming
 from processing.data_cleaning.gridded_streaming import (
     GridMasks, PeriodFiles, _read_daily_subset, complete_periods, validate_daily_files,
+    complete_period_coverage,
 )
 
 
@@ -19,6 +20,18 @@ def test_complete_periods_excludes_incomplete_dekads():
     periods = complete_periods(files)
     assert [period.start for period in periods] == ["2020-01-01"]
     assert len(periods[0].files) == 10
+
+
+def test_complete_period_coverage_excludes_current_incomplete_dekad():
+    periods = [
+        PeriodFiles("2020-01-01", tuple()),
+        PeriodFiles("2020-01-21", tuple()),
+    ]
+
+    coverage, missing = complete_period_coverage(periods, "2020-01-01", "2020-02-05")
+
+    assert coverage == 2 / 3
+    assert missing == ["2020-01-11"]
 
 
 def test_hdf5_fallback_reads_file_without_valid_netcdf_metadata(tmp_path):
